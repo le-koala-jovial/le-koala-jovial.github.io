@@ -1,0 +1,12 @@
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeur VS Code (paramètres personnels)
+.vscode/
+
+# Fichiers temporaires
+*.log
+*.tmp
+~$*

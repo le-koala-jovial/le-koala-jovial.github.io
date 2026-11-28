@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Koala Jovial - Mes mini projets</title>
+    <style>
+      :root {
+        font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+        color: #1f2937;
+        background: #0f172a;
+        line-height: 1.6;
+      }
+      body { margin: 0; }
+      header {
+        background: linear-gradient(135deg, #1e293b, #4338ca);
+        color: #fff;
+        padding: 2.5rem 1rem;
+        text-align: center;
+      }
+      header h1 { margin: 0 0 .3rem; font-size: 2rem; }
+      header p { margin: 0; opacity: .85; }
+      nav {
+        background: #1e293b;
+        position: sticky;
+        top: 0;
+        text-align: center;
+        padding: .6rem 0;
+      }
+      nav a { color: #c7d2fe; text-decoration: none; margin: 0 1rem; font-weight: 600; }
+      nav a:hover { color: #fff; }
+      main { max-width: 900px; margin: 0 auto; padding: 1.5rem; }
+      section { margin: 2.5rem 0; }
+      h2 { color: #4338ca; border-bottom: 2px solid #c7d2fe; padding-bottom: .3rem; }
+      .card {
+        background: #fff;
+        border-radius: .75rem;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 1px 4px rgba(0,0,0,.25);
+        margin: 1rem 0;
+      }
+      .btn {
+        display: inline-block;
+        background: #4338ca;
+        color: #fff;
+        padding: .5rem 1.1rem;
+        border-radius: .4rem;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .btn:hover { background: #3730a3; }
+      .note { font-size: .9rem; color: #6b7280; }
+      #game {
+        background: #000;
+        border-radius: .5rem;
+        aspect-ratio: 4 / 3;
+        max-width: 800px;
+        margin: 1rem auto;
+      }
+      footer {
+        text-align: center;
+        color: #94a3b8;
+        font-size: .85rem;
+        padding: 2rem 1rem;
+      }
+      code { background: #eef2ff; padding: .1rem .4rem; border-radius: .25rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Le Koala Jovial</h1>
+      <p>Mes mini projets, en libre téléchargement</p>
+    </header>
+
+    <nav>
+      <a href="#emulateur">Émulateur</a>
+      <a href="#telechargements">Téléchargements</a>
+      <a href="#projets">Mes projets</a>
+    </nav>
+
+    <main>
+      <section id="emulateur">
+        <h2>Émulateur Mega Drive</h2>
+        <p>
+          Jouez directement dans le navigateur avec ma ROM maison
+          <strong>monjeu.md</strong> (remplacez ce nom par le vrai fichier).
+          L'émulateur permet aussi de charger votre propre ROM avec le
+          flèche en bas de l'écran.
+        </p>
+
+        <!-- Conteneur de l'émulateur -->
+        <div id="game"></div>
+
+        <p class="note">
+          Manette ou clavier pris en charge. Aucune ROM sous copyright n'est
+          distribuée ici : chargez uniquement vos propres fichiers.
+        </p>
+
+        <script>
+          // ====== Configuration EmulatorJS ======
+          // Identifiant du conteneur HTML
+          EJS_player = "#game";
+          // Coeur Sega Mega Drive / Genesis
+          EJS_core = "segaMD";
+          // Votre ROM maison : adaptez le chemin et le nom du fichier.
+          // Mettez le fichier dans un dossier "roms/" du dépôt.
+          EJS_gameUrl = "roms/spacebaston.bin";
+          EJS_gameName = "monjeu";
+          // Données de l'émulateur servies par le CDN EmulatorJS
+          EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+          // Démarre automatiquement une fois la ROM chargée
+          EJS_startOnLoaded = true;
+          // Thème sombre pour coller au site
+          EJS_theme = "Dark";
+        </script>
+        <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+        <!-- ==================================== -->
+      </section>
+
+      <section id="telechargements">
+        <h2>Téléchargements</h2>
+        <div class="card">
+          <h3>monjeu.md</h3>
+          <p>Ma première ROM Mega Drive, développée maison.</p>
+          <a class="btn" href="roms/spacebaston.bin" download>Télécharger la ROM</a>
+        </div>
+        <!-- Modèle pour un futur projet :
+        <div class="card">
+          <h3>Nom du projet</h3>
+          <p>Description courte.</p>
+          <a class="btn" href="projets/nom-du-projet.zip" download>Télécharger</a>
+        </div>
+        -->
+      </section>
+
+      <section id="projets">
+        <h2>Mes projets</h2>
+        <div class="card">
+          <p>
+            Cette section listera mes mini projets avec une description,
+            un lien de téléchargement direct et, pourquoi pas, un lien
+            vers le code source sur GitHub.
+          </p>
+          <p class="note">
+            Astuce : pour les fichiers plus gros que quelques Mo
+            (limites de tailles du dépôt), utilisez plutôt l'onglet
+            <strong>Releases</strong> du dépôt GitHub et pointez le lien
+            vers l'URL de la release.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Le Koala Jovial - hébergé sur GitHub Pages - Émulateur : EmulatorJS (open source)
+    </footer>
+  </body>
+</html>
